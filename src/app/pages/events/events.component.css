@@ -1,0 +1,355 @@
+@import url("https://fonts.googleapis.com/css2?family=Oswald:wght@200..700&display=swap");
+
+.events {
+  max-width: 960px;
+  margin: 24px auto;
+  padding: 100px 16px 0; /* deja espacio bajo el header fijo + banner */
+  color: #111;
+}
+/* Tipografía y tamaños como en btt-algars */
+.events h1 {
+  font-family: "Oswald", system-ui, -apple-system, BlinkMacSystemFont,
+    "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Open Sans", "Helvetica Neue",
+    sans-serif;
+  font-size: 3rem;
+}
+.events h3 {
+  font-family: "Oswald", system-ui, -apple-system, BlinkMacSystemFont,
+    "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Open Sans", "Helvetica Neue",
+    sans-serif;
+  font-size: 1.5rem;
+}
+.events h4 {
+  font-family: "Oswald", system-ui, -apple-system, BlinkMacSystemFont,
+    "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Open Sans", "Helvetica Neue",
+    sans-serif;
+  font-size: 1.2rem;
+  margin-top: 0.3rem;
+}
+.events p {
+  font-size: 1rem;
+}
+.events ul {
+  list-style: square;
+}
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+.title-row-page {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.title-row-page h1 {
+  margin: 0 12px 0 0;
+}
+.filter label {
+  margin-right: 6px;
+  color: #444;
+}
+.filter select {
+  padding: 6px 8px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+}
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.form {
+  margin: 16px 0 24px;
+  padding: 16px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+}
+.row {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+.row input, .row select, .row textarea {
+  padding: 8px 10px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+}
+.actions {
+  display: flex;
+  gap: 8px;
+}
+.list {
+  display: grid;
+  gap: 12px;
+}
+.card {
+  position: relative;
+  border: 1px solid #eee;
+  border-radius: 10px;
+  padding: 12px;
+  background: #fff;
+  box-shadow: 2px 2px 10px 2px rgba(0, 0, 0, 0.411);
+}
+.chip {
+  display: inline-block;
+  background: #181818;
+  color: #fff;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 12px;
+  margin: 0 8px 0 0;
+}
+.date {
+  font-size: 1rem;
+  color: #666;
+  font-style: italic;
+  margin: 0 0 6px;
+}
+ .content-row {
+   display: flex;
+   gap: 16px;
+   margin: 8px 0 10px;
+   align-items: flex-start;
+ }
+ .poster {
+   flex-shrink: 0;
+   width: 200px;
+ }
+ .poster img {
+   width: 100%;
+   max-height: 250px;
+   object-fit: contain;
+   border-radius: 8px;
+   box-shadow: 0 4px 16px rgba(0,0,0,0.15);
+ }
+ .desc {
+   flex: 1;
+   margin: 0 0 8px;
+   white-space: pre-wrap;
+   color: #111;
+ }
+.link a {
+  color: white;
+  text-decoration: none;
+  transition: transform 0.2s ease-in-out, color 0.2s ease-in-out;
+}
+.link a:hover {
+  transform: scale(0.9);
+  color: rgb(80, 147, 59);
+  text-decoration: underline;
+}
+.link {
+  color: white;
+  background-color: rgba(0, 0, 0, 0.9);
+  border-radius: 8px;
+  padding: 0.5rem 0.75rem;
+  margin-top: 0.5rem;
+  box-shadow: 2px 2px 10px 2px rgba(0, 0, 0, 0.411);
+}
+.event-title {
+  font-weight: 700;
+  color: #0f9d58;
+  margin: 6px 0;
+}
+ .title-row {
+   display: flex;
+   align-items: center;
+   justify-content: space-between;
+   gap: 8px;
+ }
+ .title-content {
+   display: flex;
+   align-items: center;
+   gap: 8px;
+ }
+ .event-date-inline {
+   font-size: 0.9rem;
+   color: #666;
+   font-style: italic;
+   flex-shrink: 0;
+ }
+.card-actions {
+  display: flex;
+  gap: 8px;
+}
+.primary {
+  background: rgb(80, 147, 59);
+  color: #fff;
+  border: none;
+  padding: 8px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+.primary:hover {
+  background: #3a7d2f;
+}
+.danger {
+  background: #d93025;
+  color: #fff;
+  border: none;
+  padding: 8px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+.empty {
+  color: #666;
+}
+
+@media (max-width: 1200px) {
+  .events h1 {
+    font-size: 2rem;
+  }
+}
+
+
+/* Modal */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+.modal {
+  background: #fff;
+  padding: 16px;
+  border-radius: 10px;
+  width: min(420px, 92vw);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+}
+.modal .row {
+  margin-bottom: 12px;
+}
+.error {
+  color: #d93025;
+  margin-top: 8px;
+}
+
+/* Estilos para contenido Markdown */
+.desc {
+  line-height: 1.2;
+}
+
+.desc ::ng-deep markdown {
+  display: block;
+}
+
+/* Usar !important solo cuando sea necesario para sobrescribir estilos de la biblioteca */
+.desc ::ng-deep h1,
+.desc ::ng-deep h2,
+.desc ::ng-deep h3,
+.desc ::ng-deep h4,
+.desc ::ng-deep h5,
+.desc ::ng-deep h6 {
+  font-family: "Oswald", system-ui, -apple-system, BlinkMacSystemFont,
+    "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Open Sans", "Helvetica Neue",
+    sans-serif !important;
+  margin: 0.2rem 0 0.2rem 0 !important;  /* Reducido margen inferior */
+  color: #0f9d58 !important;
+  line-height: 1.1 !important;
+}
+
+.desc ::ng-deep h1 { font-size: 1.3rem !important; margin: 0.25rem 0 0.15rem 0 !important; }
+.desc ::ng-deep h2 { font-size: 1.15rem !important; margin: 0.2rem 0 0.15rem 0 !important; }
+.desc ::ng-deep h3 { font-size: 1.05rem !important; margin: 0.15rem 0 0.1rem 0 !important; }
+.desc ::ng-deep h4 { font-size: 1rem !important; margin: 0.15rem 0 0.1rem 0 !important; }
+
+.desc ::ng-deep p {
+  margin: 0.15rem 0 !important;
+  line-height: 1.3 !important;
+}
+
+.desc ::ng-deep ul,
+.desc ::ng-deep ol {
+  margin: 0.05rem 0 !important;
+  padding-left: 0.8rem !important;  /* Reducido el padding izquierdo */
+}
+
+.desc ::ng-deep li {
+  margin: 0 !important;  /* Eliminado todos los márgenes */
+  line-height: 1.1 !important;  /* Reducido aún más el interlineado */
+  padding: 0 !important;
+}
+
+/* Mantener un pequeño espacio después de las listas */
+.desc ::ng-deep ul:not(:last-child),
+.desc ::ng-deep ol:not(:last-child) {
+  margin-bottom: 0.05rem !important;
+}
+.markdown-content h5 { font-size: 1rem; }
+.markdown-content h6 { font-size: 0.9rem; }
+
+.markdown-content p {
+  margin: 0.25rem 0;
+  color: #111;
+}
+
+.markdown-content ul,
+.markdown-content ol {
+  margin: 0.5rem 0;
+  padding-left: 1.5rem;
+}
+
+.markdown-content li {
+  margin: 0.25rem 0;
+}
+
+.markdown-content strong {
+  font-weight: 600;
+  color: #0f9d58;
+}
+
+.markdown-content em {
+  font-style: italic;
+}
+
+.markdown-content code {
+  background-color: #f5f5f5;
+  padding: 0.2rem 0.4rem;
+  border-radius: 3px;
+  font-family: 'Courier New', monospace;
+  font-size: 0.9rem;
+}
+
+.markdown-content pre {
+  background-color: #f5f5f5;
+  padding: 1rem;
+  border-radius: 6px;
+  overflow-x: auto;
+  margin: 0.5rem 0;
+}
+
+.markdown-content pre code {
+  background: none;
+  padding: 0;
+}
+
+.markdown-content blockquote {
+  border-left: 4px solid #0f9d58;
+  margin: 0.5rem 0;
+  padding-left: 1rem;
+  color: #666;
+  font-style: italic;
+}
+
+.markdown-content a {
+  color: #0f9d58;
+  text-decoration: none;
+}
+
+.markdown-content a:hover {
+  text-decoration: underline;
+}
+
+.markdown-content hr {
+  border: none;
+  border-top: 1px solid #ddd;
+  margin: 1rem 0;
+}
+
