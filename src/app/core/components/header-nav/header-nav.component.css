@@ -34,10 +34,12 @@
   }
 }
 .content {
-  padding: 10px;
+  padding: 10px 20px;
   display: flex;
   align-items: center;
   justify-content: space-between;
+  max-width: 1400px;
+  margin: 0 auto;
 }
 .logo-section {
   display: flex;
@@ -59,14 +61,48 @@ p {
   font-size: 1.4rem;
 }
 .nav_links {
-  margin-right: 4vw;
+  margin-right: 2vw;
   display: flex;
   gap: 30px;
+}
+.nav-item {
+  position: relative;
+}
+.submenu {
+  position: absolute;
+  top: calc(100% + 10px); /* por debajo del menú padre */
+  left: 0;
+  display: none;
+  background: transparent; /* sin caja */
+  border: none;
+  box-shadow: none;
+  padding: 0;
+  margin: 0;
+  min-width: auto;
+  z-index: 2000;
+  text-align: left;
+}
+.submenu a {
+  display: inline-block;
+  padding: 0;            /* sin padding adicional */
+  color: inherit;        /* mismo color que el menú principal */
+  font-size: 0.95rem;    /* ligeramente más pequeño */
+  text-transform: uppercase; /* mayúsculas */
+}
+.submenu a:hover {
+  background: transparent; /* sin fondo */
+}
+.nav-item:hover .submenu {
+  display: block;
+}
+.nav-item.open .submenu {
+  display: block;
 }
 a {
   transition: transform 0.2s ease-in-out;
   position: relative;
   text-decoration: none;
+  display: inline-block;
 }
 
 a:hover {
@@ -80,7 +116,7 @@ a::before {
   width: 0;
   height: 2px;
   bottom: -1vh;
-  background-color: rgb(73, 132, 77);
+  background-color: white;
   transition: width 0.3s ease-in-out;
 }
 
@@ -172,6 +208,7 @@ a:hover::before {
     display: flex;
     flex-direction: column;
   }
+  .submenu { display: none; }
 }
 @media (max-width: 710px) {
   nav .sidebar {

@@ -1,20 +1,27 @@
-import { Component, NgModule, Output, EventEmitter } from '@angular/core';
-import { CommonModule, NgFor } from '@angular/common';
-import { Router, RouterModule } from '@angular/router';
+import { Component, Output, EventEmitter, HostListener, ElementRef } from '@angular/core';
+import { RouterModule, Router } from '@angular/router';
+// import { BannerBttComponent } from '../banner-btt/banner-btt.component';
+// import { BannerCountdownComponent } from '../banner-countdown/banner-countdown.component';
+// import { CountdownCarreraComponent } from '../../../shared/countdowns/countdown-carrera/countdown-carrera.component';
+// import { CountdownInscripcionComponent } from '../../../shared/countdowns/countdown-inscripcion/countdown-inscripcion.component';
 
 @Component({
-  selector: 'app-header-nav',
-  standalone: true,
-  imports: [CommonModule, NgFor, RouterModule],
-  templateUrl: './header-nav.component.html',
-  styleUrl: './header-nav.component.css',
+    selector: 'app-header-nav',
+    imports: [RouterModule],
+    templateUrl: './header-nav.component.html',
+    styleUrls: ['./header-nav.component.css']
 })
 export class HeaderNavComponent {
   @Output() selected = new EventEmitter<string>();
+  @Output() selectedBanner = new EventEmitter<string>();
+  isBttMenuOpen = false;
+  private closeTimer: any = null;
 
-  constructor(private router: Router) {}
+  constructor(private router: Router, private el: ElementRef) {}
 
   selectBtt() {
+    this.clearCloseTimer();
+    this.isBttMenuOpen = false;
     this.router.navigate(['btt-algars']);
     this.selected.emit('btt');
   }
@@ -25,9 +32,22 @@ export class HeaderNavComponent {
   }
 
   selectGaleria() {
-    this.router.navigate(['galeria']);
-    this.selected.emit('about');
+    this.clearCloseTimer();
+    this.isBttMenuOpen = false;
+    this.router.navigate(['gallery']);
+    this.selected.emit('gallery');
   }
+
+  selectEventos() {
+    this.router.navigate(['eventos']);
+    this.selected.emit('events');
+  }
+
+    selectGpxTracks() {
+      this.router.navigate(['gpx-tracks']);
+      this.selected.emit('gpx-tracks');
+  }
+
   showSidebar() {
     const sidebar: HTMLElement | null = document.getElementById('sidebar');
     if (sidebar) {
@@ -48,7 +68,45 @@ export class HeaderNavComponent {
     }
   }
 
-  scrollToTop() {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+  getSelected(selected: string) {
+    this.selectedBanner.emit(selected);
+  }
+
+  openBttMenu() {
+    this.clearCloseTimer();
+    this.isBttMenuOpen = true;
+  }
+
+  closeBttMenu() {
+    this.isBttMenuOpen = false;
+  }
+
+  closeBttMenuDelayed() {
+    this.clearCloseTimer();
+    this.closeTimer = setTimeout(() => {
+      this.isBttMenuOpen = false;
+      this.closeTimer = null;
+    }, 1000);
+  }
+
+  private clearCloseTimer() {
+    if (this.closeTimer) {
+      clearTimeout(this.closeTimer);
+      this.closeTimer = null;
+    }
+  }
+
+  @HostListener('document:click', ['$event'])
+  onDocumentClick(event: MouseEvent) {
+    if (!this.el.nativeElement.contains(event.target)) {
+      this.clearCloseTimer();
+      this.isBttMenuOpen = false;
+    }
+  }
+
+  @HostListener('window:scroll', [])
+  onWindowScroll() {
+    this.clearCloseTimer();
+    this.isBttMenuOpen = false;
   }
 }

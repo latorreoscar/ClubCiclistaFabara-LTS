@@ -1,15 +1,14 @@
 import { Component, OnDestroy, OnInit } from '@angular/core';
 
 @Component({
-  selector: 'app-countdown-carrera',
-  standalone: true,
-  imports: [],
-  templateUrl: './countdown-carrera.component.html',
-  styleUrl: './countdown-carrera.component.css',
+    selector: 'app-countdown-carrera',
+    imports: [],
+    templateUrl: './countdown-carrera.component.html',
+    styleUrl: './countdown-carrera.component.css'
 })
 
 export class CountdownCarreraComponent implements OnInit, OnDestroy {
-  countDownDate = new Date('April 27, 2025 09:00:00').getTime();
+  countDownDate = new Date('April 26, 2026 09:00:00').getTime();
   constructor() {}
   timer: any;
 
